@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boll Studios</title>
+    <link rel="icon" href="Blip the Ball.jpeg" type="image/jpeg">
+    <style>
+        body {
+            text-align: center;
+            background-color: aliceblue;
+        }
+        h1 {
+            border: 4px solid blue;
+            background-color: aqua;
+        }
+        button {
+            cursor: pointer;
+        }
+        #score {
+            display: none;
+            font-size: 30px;
+        }
+        #blip {
+            width: 140px;
+            cursor: pointer;
+            transition: transform 0.35s ease;
+        }
+        #blip:hover {
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body>
+    <h1>Play this clicker game!</h1>
+    <button id="play-button" onclick="startGame();">Start!</button>
+    <br>
+    <br>
+    <div id="score"></div>
+    <br>
+    <img id="blip" src="Blip.svg">
+    <br>
+    <br>
+    <div id="div"></div>
+    <script>
+        let playButton = document.getElementById("play-button");
+        let scoreNumber = document.getElementById("score");
+        let blip = document.getElementById("blip");
+        let div = document.getElementById("div");
+        function startGame() {
+            gameLoop();
+            function gameLoop () {
+                let score = 0;
+                playButton.innerHTML = "Restart";
+                scoreNumber.innerHTML = score;
+                scoreNumber.style.display = "block";
+                blip.addEventListener("click", function() {
+                    score += 1;
+                    scoreNumber.innerHTML = score;
+                })
+                playButton.addEventListener("click", function() {
+                    gameLoop();
+                })
+            }
+        }
+    </script>
+</body>
+</html>
